@@ -1,0 +1,96 @@
+/* Rogue Party, browser version: the look of the Android widgets the game builds (dark, flat, blood red accents). */
+/* Character sheets and stat blocks: served from this site (no font service), SIL Open Font License (fonts/OFL-*.txt) */
+@font-face { font-family: 'Barlow Condensed'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/barlow-condensed-latin-600-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Barlow Condensed'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/barlow-condensed-latin-700-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Source Serif 4'; font-style: normal; font-weight: 200 900; font-display: swap; src: url(fonts/source-serif-4-latin-wght-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Source Serif 4'; font-style: italic; font-weight: 200 900; font-display: swap; src: url(fonts/source-serif-4-latin-wght-italic.woff2) format('woff2'); }
+html, body {
+  margin: 0; padding: 0; height: 100%; background: #000; color: #f2f2f2; overflow: hidden;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none; touch-action: manipulation;
+}
+#app { position: fixed; inset: 0; }
+/* a computer's side columns, beside the game (banner ads) */
+.rp-side { position: fixed; top: 0; bottom: 0; display: none; align-items: center; justify-content: center; overflow: hidden; background: #08060a; box-sizing: border-box; }
+#rp-side-l { left: 0; border-right: 1px solid #2a0a10; }
+#rp-side-r { right: 0; border-left: 1px solid #2a0a10; }
+.rp-side-slot { width: 100%; box-sizing: border-box; }
+#rp-side-l .rp-side-slot { display: flex; align-items: center; justify-content: center; }
+#rp-side-r .rp-side-slot { display: block; width: 100%; padding: 0; min-height: 250px; }
+/* desktop bottom banner (hidden on mobile/tablet; #app shrinks above it so no scrolling is needed) */
+.rp-footer {
+  position: fixed; left: 0; right: 0; bottom: 0; height: 42px;
+  display: none; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 0 20px; box-sizing: border-box;
+  background: #08060a; border-top: 1px solid #2a0a10;
+  z-index: 20; font-size: 13px; color: #9a9aa2;
+}
+.rp-footer-brand { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rp-footer-nav { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.rp-footer-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 28px; padding: 0 14px; border-radius: 6px;
+  font-size: 13px; font-weight: 600; text-decoration: none;
+  color: #eee6d8; background: linear-gradient(to bottom, #211e28, #121118); border: 1px solid #8c6e3a;
+  transition: background .15s, border-color .15s;
+}
+.rp-footer-btn:hover { background: linear-gradient(to bottom, #332a38, #1f1a26); border-color: #f0c975; }
+.rp-footer-btn-primary { background: linear-gradient(to bottom, #9c1c26, #741119); border-color: #c69c4e; color: #fff7e8; }
+.rp-footer-btn-primary:hover { background: linear-gradient(to bottom, #c52834, #941822); border-color: #f0c975; }
+.act { position: absolute; inset: 0; overflow: hidden; background: #000; }
+.act > .content { position: absolute; inset: 0; width: 100% !important; height: 100% !important; margin: 0 !important; }
+.v { box-sizing: border-box; position: relative; min-width: 0; min-height: 0; flex-shrink: 1; }
+.cv { display: block; overflow: hidden; touch-action: none; }
+.cvc { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+.tv { display: flex; }
+.tvs { white-space: pre-wrap; overflow-wrap: break-word; min-width: 0; max-width: 100%; }
+.tv.single .tvs { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.btn { border: 0; margin: 0; background: transparent; color: inherit; cursor: pointer; outline: none; appearance: none; -webkit-appearance: none; }
+.btn:focus-visible { box-shadow: 0 0 0 2px #ffc857 inset; }
+.clickable { cursor: pointer; }
+.disabled { opacity: 0.55; }
+.iv { display: block; }
+.ivc { width: 100%; height: 100%; display: block; object-fit: contain; image-rendering: pixelated; image-rendering: crisp-edges; }
+.scroll { overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #5a0c14 transparent; }
+.scroll::-webkit-scrollbar { width: 6px; }
+.scroll::-webkit-scrollbar-thumb { background: #5a0c14; border-radius: 3px; }
+.spin { display: block; width: 100%; background: #16161a; color: #f2f2f2; border: 1px solid #3a0c12; border-radius: 6px; padding: 2px 6px; font: inherit; outline: none; }
+.spin:focus { border-color: #ff3030; }
+.edit { display: flex; align-items: flex-end; border-bottom: 2px solid #8a0f18; }
+.edit:focus-within { border-bottom-color: #ff3030; }
+.editin { width: 100%; background: transparent; border: 0; outline: 0; color: inherit; font: inherit; padding: 4px 0; -webkit-user-select: text; user-select: text; }
+.compound { display: inline-flex; align-items: center; cursor: pointer; }
+.compound input { margin: 0; }
+input.sw { appearance: none; -webkit-appearance: none; width: 44px; height: 24px; border-radius: 12px; background: #3a3a40; position: relative; cursor: pointer; transition: background .15s; outline: none; }
+input.sw::before { content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #d0d0d4; transition: transform .15s, background .15s; }
+input.sw:checked { background: #8a0f18; }
+input.sw:checked::before { transform: translateX(20px); background: #ff3030; }
+.dlg { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.6); display: flex; align-items: center; justify-content: center; z-index: 10; }
+.dlgbox { display: flex; flex-direction: column; max-height: 92%; max-width: 98%; min-height: 0; }
+.dlgroot { flex: 0 1 auto !important; min-height: 0; width: 100% !important; height: auto !important; max-height: 100%; overflow: hidden; margin: 0 !important; }
+.toast { position: fixed; left: 50%; bottom: 10%; transform: translateX(-50%); background: rgba(40, 40, 44, 0.95); color: #fff; padding: 10px 18px; border-radius: 20px; font-size: 15px; opacity: 0; transition: opacity .3s; z-index: 50; pointer-events: none; max-width: 80%; text-align: center; }
+.toast.on { opacity: 1; }
+#fatal { position: fixed; left: 0; right: 0; top: 0; z-index: 1000; background: #600; color: #fff; font: 12px/1.4 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; padding: 10px; max-height: 50%; overflow: auto; display: none; }
+#loading { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: #000; z-index: 100; }
+#loading .title { font-size: 40px; font-weight: 700; color: #f2f2f2; }
+#loading .track { width: 260px; height: 6px; background: #1c1416; border-radius: 3px; overflow: hidden; }
+#loading #bar { height: 100%; width: 0; background: #ff3030; transition: width .1s; }
+#loading .note { color: #9a9aa2; font-size: 14px; }
+
+/* pop-up ad modal (Hero Point, Don't give up, Restock runes) */
+.rp-ad { position: fixed; inset: 0; z-index: 200; background: rgba(0, 0, 0, 0.88); display: flex; align-items: center; justify-content: center; font-family: system-ui, -apple-system, sans-serif; padding: 16px; box-sizing: border-box; }
+.rp-ad-box { background: #141016; color: #f2f2f2; border: 1px solid #3a141c; border-radius: 12px; padding: 18px 18px 16px; width: min(92vw, 420px); max-height: 92vh; overflow-y: auto; text-align: center; position: relative; box-sizing: border-box; }
+.rp-ad-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.rp-ad-tag { background: #f9c900; color: #1a1a1a; font-weight: 700; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 7px; border-radius: 3px; }
+.rp-ad-title { font-size: 15px; font-weight: 600; color: #d6d0d8; }
+.rp-ad-unit { display: block; width: 100%; min-width: 280px; min-height: 250px; margin: 10px 0 12px; background: #0b080d; border: 1px solid #26141a; border-radius: 6px; overflow: hidden; box-sizing: border-box; }
+.rp-ad-note { font-size: 13px; line-height: 1.4; color: #b8b0bc; margin: 8px 0; }
+.rp-ad-count { margin: 10px 0 12px; font-size: 14px; color: #b8b0bc; }
+.rp-ad-row { display: flex; gap: 10px; justify-content: center; margin-top: 6px; }
+.rp-ad-row button { flex: 1; font-size: 15px; font-weight: 600; padding: 11px 0; border-radius: 6px; cursor: pointer; }
+.rp-ad-close { background: linear-gradient(to bottom, #211e28, #121118); border: 1px solid #8c6e3a; color: #eee6d8; }
+.rp-ad-close:hover { background: linear-gradient(to bottom, #332a38, #1f1a26); border-color: #f0c975; }
+.rp-ad-get { background: linear-gradient(to bottom, #9c1c26, #741119); border: 1.5px solid #c69c4e; color: #fff7e8; }
+.rp-ad-get:hover:not(:disabled) { background: linear-gradient(to bottom, #c52834, #941822); border-color: #f0c975; }
+.rp-ad-get:disabled { background: #16131a; border: 1px solid #3d332b; color: #6b625c; cursor: default; }

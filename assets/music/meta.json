@@ -1,0 +1,62 @@
+{
+  "map": {
+    "loopStart": 0,
+    "dur": 42.8571
+  },
+  "battle_humanoid": {
+    "loopStart": 3.3803,
+    "dur": 43.9437
+  },
+  "intense_humanoid": {
+    "loopStart": 3.1169,
+    "dur": 40.5195
+  },
+  "battle_undead": {
+    "loopStart": 3.5294,
+    "dur": 45.8824
+  },
+  "intense_undead": {
+    "loopStart": 3.2432,
+    "dur": 42.1622
+  },
+  "battle_beast": {
+    "loopStart": 3.3333,
+    "dur": 43.3333
+  },
+  "intense_beast": {
+    "loopStart": 3.0769,
+    "dur": 40
+  },
+  "battle_dragon": {
+    "loopStart": 3.3803,
+    "dur": 43.9437
+  },
+  "intense_dragon": {
+    "loopStart": 3.1169,
+    "dur": 40.5195
+  },
+  "battle_fiend": {
+    "loopStart": 3.2877,
+    "dur": 42.7397
+  },
+  "intense_fiend": {
+    "loopStart": 3.0769,
+    "dur": 40
+  },
+  "battle_construct": {
+    "loopStart": 3.4286,
+    "dur": 44.5714
+  },
+  "intense_construct": {
+    "loopStart": 3.2,
+    "dur": 41.6
+  },
+  "boss_epic": {
+    "loopStart": 6.1538,
+    "dur": 43.0769
+  },
+  "boss_dark": {
+    "loopStart": 6.2338,
+    "dur": 43.6364
+  }
+}
